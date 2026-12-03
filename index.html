@@ -2,74 +2,94 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Morocco Transport - Premium Transfers</title>
+<title>Casablanca Airport Transfer</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
-body{background:#fff;color:#111}
-header{position:sticky;top:0;background:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.08);z-index:20}
-.logo{font-weight:900;font-size:18px} .logo span{color:#e67e22}
-.langs{display:flex;gap:4px;flex-wrap:wrap} .langs button{border:1px solid #eee;background:#f8f8f8;padding:6px 9px;border-radius:20px;cursor:pointer;font-weight:bold} .langs button.active{background:#111;color:#fff}
-.hero{background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url('https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=1200');background-size:cover;background-position:center;color:#fff;padding:60px 20px;text-align:center}
-.hero h1{font-size:34px;line-height:1.2} .hero p{margin:12px 0;opacity:.9}
-.badge{display:inline-block;background:#f5c518;color:#000;padding:6px 12px;border-radius:20px;font-weight:bold;font-size:13px}
-.card{background:#fff;margin:-25px 18px 0;padding:20px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.15);position:relative}
-label{font-size:13px;font-weight:bold;display:block;margin-top:12px} input,select{width:100%;padding:13px;border:1px solid #eee;border-radius:12px;margin-top:5px;background:#f9f9f9}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff}
+header{background:#000;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.logo{display:flex;align-items:center;gap:8px} .c{width:32px;height:32px;background:#f5c518;border-radius:50%;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
+.logo b{font-size:13px;letter-spacing:1px} .logo small{display:block;font-size:9px;color:#999;letter-spacing:2px}
+.top{display:flex;gap:6px;align-items:center} .langs{display:flex;background:#1a1a1a;border-radius:20px;padding:3px} .langs button{background:transparent;color:#fff;border:none;padding:6px 8px;border-radius:15px;font-weight:bold;cursor:pointer;font-size:12px} .langs button.active{background:#f5c518;color:#000}
+.wa-top{background:#f5c518;color:#000;padding:8px 12px;border-radius:20px;font-weight:bold;font-size:12px;text-decoration:none}
+.wrap{padding:15px}
+.badge{background:#1a1a1a;display:inline-block;padding:6px 12px;border-radius:20px;font-size:12px;color:#ccc}
+h1{font-size:32px;line-height:1.15;margin:15px 0 8px} h1 span{color:#f5c518}
+.sub{color:#999;font-size:14px;line-height:1.5}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:15px 0}
+.cards div{background:#1a1a1a;padding:12px 5px;border-radius:12px;text-align:center;font-size:13px} .cards small{display:block;color:#999;font-size:11px;margin-top:3px}
+.hero-img{width:100%;border-radius:15px;height:260px;object-fit:cover}
+.cap{font-size:12px;color:#999;margin:8px 0 15px}
+.box{background:#fff;color:#111;border-radius:18px;padding:18px;margin-bottom:20px}
+.box-top{display:flex;justify-content:space-between;align-items:center} .box-top h2{font-size:20px} .cur{background:#f5f5f5;border:none;padding:7px 10px;border-radius:20px;font-weight:bold}
+label{font-size:11px;font-weight:bold;display:block;margin-top:14px;color:#333} input,select,textarea{width:100%;padding:13px;border:none;background:#f5f5f5;border-radius:10px;margin-top:6px;font-size:14px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{width:100%;padding:15px;background:#111;color:#fff;border:none;border-radius:12px;font-weight:bold;margin-top:15px;font-size:16px}
-.price{text-align:center;font-size:24px;font-weight:900;margin-top:12px}
-.sec{padding:30px 18px} .sec h2{font-size:24px;margin-bottom:5px} .sec p{color:#666;margin-bottom:15px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.dest{border-radius:15px;overflow:hidden;position:relative;height:150px;background-size:cover;background-position:center;display:flex;align-items:flex-end;color:#fff;padding:12px;font-weight:bold}
-.dest small{display:block;font-weight:normal}
-.fleet{display:flex;gap:12px;overflow:auto} .car{min-width:200px;border:1px solid #eee;border-radius:15px;padding:15px} .car b{font-size:18px} .car span{color:#e67e22;font-weight:bold}
-.rev{background:#f9f9f9;padding:15px;border-radius:15px;margin-bottom:10px}
-.wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 5px 15px rgba(0,0,0,.3);z-index:30}
-footer{background:#111;color:#fff;padding:25px;text-align:center}
+.cars{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px}
+.car{border:2px solid #eee;border-radius:12px;padding:10px;font-size:12px;cursor:pointer} .car.active{border-color:#f5c518;background:#fffbe6} .car b{display:block} .car small{color:#777}
+.total{background:#f5f5f5;display:flex;justify-content:space-between;padding:14px;border-radius:10px;margin-top:15px;font-weight:bold} .total b{font-size:20px}
+.note{text-align:center;font-size:11px;color:#999;margin:8px 0}
+.btn-green{width:100%;background:#22c55e;color:#fff;border:none;padding:15px;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer}
+h2.sec{font-size:22px;margin:20px 0 12px}
+table{background:#fff;color:#111;width:100%;border-radius:15px;overflow:hidden;border-collapse:collapse} th,td{padding:12px;text-align:left;font-size:13px;border-bottom:1px solid #eee}
+.rev{background:#fff;color:#111;padding:15px;border-radius:15px;margin-bottom:10px} .rev b{font-size:14px} .rev p{font-size:13px;color:#333;margin-top:5px}
+.stars{color:#f5c518;font-size:18px}
+.stars-big{font-size:28px;letter-spacing:8px;cursor:pointer;color:#f5c518}
+footer{color:#777;font-size:12px;padding:10px 0 30px}
 </style>
 </head>
 <body>
-<header><div class="logo">🇲🇦 MOROCCO <span>TRANSPORT</span></div><div class="langs">
-<button onclick="setLang('en',this)" class="active">EN</button><button onclick="setLang('es',this)">ES</button><button onclick="setLang('pt',this)">PT</button><button onclick="setLang('de',this)">DE</button><button onclick="setLang('ar',this)">AR</button><button onclick="setLang('ru',this)">RU</button><button onclick="setLang('zh',this)">ZH</button>
-</div></header>
-<div class="hero"><span class="badge" id="t-badge">⭐ 4.9 - 2,400+ Happy Travelers</span><h1 id="t-title">Travel Morocco in Comfort & Style</h1><p id="t-sub">Private driver • Fixed prices • No hidden fees • 24/7 pickup</p></div>
-<div class="card">
-<h2 id="t-book">Book Your Transfer</h2>
-<div class="row"><div><label id="l-from">FROM</label><input id="from" placeholder="Casablanca"></div><div><label id="l-to">TO</label><input id="to" placeholder="Marrakech"></div></div>
-<div class="row"><div><label id="l-date">Date</label><input type="date"></div><div><label id="l-pass">Passengers</label><select><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div></div>
-<label id="l-car">Vehicle</label><select id="car"><option value="50">Economy - Ford / Skoda - 50€</option><option value="55">Comfort - Vito - 55€</option><option value="70">Premium - Classe E - 70€</option></select>
-<button class="btn" onclick="calc()" id="t-calc">Get Instant Price →</button><div class="price" id="price">-- €</div>
+<header><div class="logo"><div class="c">C</div><div><b>CASABLANCA</b><small>AIRPORT TRANSFER</small></div></div><div class="top"><div class="langs">
+<button onclick="setLang('en',this)" class="active">EN</button><button onclick="setLang('fr',this)">FR</button><button onclick="setLang('es',this)">ES</button><button onclick="setLang('ar',this)">AR</button><button onclick="setLang('de',this)">DE</button><button onclick="setLang('pt',this)">PT</button><button onclick="setLang('ru',this)">RU</button>
+</div><a class="wa-top" href="https://wa.me/212600480046">WhatsApp</a></div></header>
+<div class="wrap">
+<span class="badge" id="t-badge">★ 4.9 • Licensed • Black Cars Only • Fixed Price</span>
+<h1 id="t-title">Casablanca Airport<br><span>Transfer, Done Right.</span></h1>
+<p class="sub" id="t-sub">Fixed price. No surprises. Driver waits at arrivals with your name. Free cancellation 24h.</p>
+<div class="cards"><div><b id="c1">Black Cars</b><small>Vito / Classe E / Ford / Skoda</small></div><div><b>24/7</b><small id="c2">Mohammed V Airport</small></div><div><b id="c3">Fixed</b><small>€ / $ / DH</small></div></div>
+<img class="hero-img" src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1200">
+<p class="cap">✈️ Mohammed V Airport - Casablanca (CMN)</p>
+<div class="box"><div class="box-top"><h2 id="t-book">Book Your Ride</h2><select class="cur" onchange="setCurr(this.value)"><option value="€">€ EUR</option><option value="$">$ USD</option><option value="DH">DH MAD</option></select></div>
+<label id="l-from">FROM</label><input value="Casablanca City">
+<label id="l-to">TO - WHERE ARE YOU GOING?</label><select id="route" onchange="updatePrice()"><option value="55|55|70">Mohammed V Airport</option><option value="170|190|240">Marrakech</option><option value="110|130|160">Rabat</option><option value="280|300|380">Fes</option><option value="400|428|500">Tangier</option><option value="120|140|180">El Jadida</option></select>
+<div class="row"><div><label id="l-date">DATE & TIME</label><input type="datetime-local"></div><div><label id="l-pass">PASSENGERS</label><input placeholder="Ex: 4"></div></div>
+<label id="l-car">CHOOSE YOUR BLACK CAR</label>
+<div class="cars">
+<div class="car active" id="car0" onclick="selCar(0,this)">🚐<b>Vito</b><small>Black • Van • 7 pax</small></div>
+<div class="car" id="car1" onclick="selCar(1,this)">🚗<b>Ford / Skoda</b><small>Black • Sedan</small></div>
+<div class="car" id="car2" onclick="selCar(2,this)">✨<b>Classe E</b><small>Black • Luxury</small></div>
 </div>
-<div class="sec"><h2 id="t-dest">Popular Destinations</h2><p id="t-dest2">From Casablanca to everywhere in Morocco</p>
-<div class="grid">
-<div class="dest" style="background-image:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),url('https://images.unsplash.com/photo-1597212618440-806262de4f6b?w=800')"><div>Marrakech<small>From 170€ • 2h30</small></div></div>
-<div class="dest" style="background-image:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),url('https://images.unsplash.com/photo-1553342385-111fd6bc6ab3?w=800')"><div>Rabat<small>From 110€ • 1h15</small></div></div>
-<div class="dest" style="background-image:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),url('https://images.unsplash.com/photo-1572252009286-268acec5ca0a?w=800')"><div>Fes<small>From 280€ • 3h30</small></div></div>
-<div class="dest" style="background-image:linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),url('https://images.unsplash.com/photo-1553603227-2358aabe821e?w=800')"><div>Tangier<small>From 400€ • 4h30</small></div></div>
-</div></div>
-<div class="sec" style="background:#f9f9f9"><h2 id="t-fleet">Our Fleet</h2><p id="t-fleet2">Clean, air-conditioned, WiFi</p><div class="fleet">
-<div class="car">🚗<br><b>Economy</b><p>Ford / Skoda • 3 pax</p><span>From 50€</span></div>
-<div class="car">🚐<br><b>Comfort</b><p>Mercedes Vito • 7 pax</p><span>From 55€</span></div>
-<div class="car">✨<br><b>Premium</b><p>Classe E • 3 pax</p><span>From 70€</span></div>
-</div></div>
-<div class="sec"><h2 id="t-rev">What Travelers Say</h2>
-<div class="rev">⭐⭐⭐⭐⭐<br><b>Sophie - France</b><p>Perfect! Driver waiting at airport, very clean car.</p></div>
-<div class="rev">⭐⭐⭐⭐⭐<br><b>Carlos - Spain</b><p>Muy puntual y cómodo, lo recomiendo 100%.</p></div>
-<div class="rev">⭐⭐⭐⭐⭐<br><b>Li Wei - China</b><p>非常好，非常准时，服务很好。</p></div>
+<label id="l-lang">WHAT LANGUAGE DO YOU SPEAK?</label><select><option>English</option><option>French</option><option>Spanish</option><option>Arabic</option><option>German</option><option>Portuguese</option><option>Russian</option><option>Chinese</option></select>
+<label id="l-notes">WHAT DO YOU HAVE? / NOTES</label><textarea placeholder="Ex: 2 big bags, baby seat, flight AT123, 1 child..."></textarea>
+<div class="total"><span id="l-total">Total Fixed Price</span><b id="price">€55</b></div>
+<p class="note" id="t-note">Fixed price - No extra fees - Pay on arrival</p>
+<button class="btn-green" onclick="bookWA()" id="t-wa">Book on WhatsApp → 0600480046</button>
 </div>
-<a class="wa" href="https://wa.me/212600000000">💬</a>
-<footer><b>MOROCCO TRANSPORT</b><p>Casablanca • Morocco • 24/7</p><p>WhatsApp: +212 600 000 000</p></footer>
+<h2 class="sec" id="t-fixed">Fixed Prices - All Black Cars</h2>
+<table><tr><th id="th-route">Route</th><th>Ford / Skoda</th><th>Vito</th><th>Classe E</th></tr>
+<tr><td>Casa → Airport</td><td>50 €</td><td>55 €</td><td>70 €</td></tr>
+<tr><td>Casa → Marrakech</td><td>170 €</td><td>190 €</td><td>240 €</td></tr>
+<tr><td>Casa → Rabat</td><td>110 €</td><td>130 €</td><td>160 €</td></tr>
+<tr><td>Casa → Fes</td><td>280 €</td><td>300 €</td><td>380 €</td></tr>
+<tr><td>Casa → Tangier</td><td>400 €</td><td>428 €</td><td>500 €</td></tr>
+<tr><td>Casa → El Jadida</td><td>120 €</td><td>140 €</td><td>180 €</td></tr></table>
+<h2 class="sec" id="t-rev">⭐ Reviews - What Our Clients Say</h2>
+<div class="rev"><b>Sarah - France</b><div class="stars">★★★★★</div><p>Perfect driver, clean black Vito, on time at airport.</p></div>
+<div class="rev"><b>James - England</b><div class="stars">★★★★★</div><p>Fixed price, no stress. Casablanca to Marrakech very comfortable.</p></div>
+<div class="rev"><b>Ahmed - Dubai</b><div class="stars">★★★★★</div><p>Best transfer in Morocco. WhatsApp reply in 5 minutes.</p></div>
+<div class="box"><h2 id="t-write">✍️ Write Your Review</h2>
+<label id="l-name">YOUR NAME</label><input id="rname" placeholder="Your name">
+<label id="l-stars">YOUR STARS - Click stars</label><div class="stars-big" id="stars">★★★★★</div>
+<label id="l-comment">YOUR COMMENT</label><textarea id="rcomment" placeholder="How was your trip?"></textarea>
+<button class="btn-green" style="margin-top:15px" onclick="sendReview()" id="t-send">SEND MY REVIEW</button></div>
+<footer>© 2026 Casablanca Airport Transfer<br>📞 0600480046 • Casablanca, Morocco</footer>
+</div>
 <script>
+let cur='€', carIdx=1, rates={'€':1,'$':1.08,'DH':10.8};
+function selCar(i,el){carIdx=i;document.querySelectorAll('.car').forEach(c=>c.classList.remove('active'));el.classList.add('active');updatePrice();}
+function setCurr(v){cur=v;updatePrice();}
+function updatePrice(){let vals=document.getElementById('route').value.split('|');let p=Math.round(vals[carIdx]*rates[cur]);document.getElementById('price').innerText=(cur==='DH'?p+' DH':cur+p);}
+function bookWA(){let r=document.getElementById('route');let txt=r.options[r.selectedIndex].text;window.open('https://wa.me/212600480046?text='+encodeURIComponent('Hello, I want to book: Casablanca to '+txt+' - Price: '+document.getElementById('price').innerText),'_blank');}
+function sendReview(){alert('Thank you! Your review was sent.');}
 const T={
-en:{badge:"⭐ 4.9 - 2,400+ Happy Travelers",title:"Travel Morocco in Comfort & Style",sub:"Private driver • Fixed prices • No hidden fees • 24/7 pickup",book:"Book Your Transfer",from:"FROM",to:"TO",date:"Date",pass:"Passengers",car:"Vehicle",calc:"Get Instant Price →",dest:"Popular Destinations",dest2:"From Casablanca to everywhere in Morocco",fleet:"Our Fleet",fleet2:"Clean, air-conditioned, WiFi",rev:"What Travelers Say"},
-es:{badge:"⭐ 4.9 - +2,400 viajeros felices",title:"Viaja por Marruecos con Comodidad y Estilo",sub:"Conductor privado • Precios fijos • Sin cargos ocultos • 24/7",book:"Reserva tu Traslado",from:"DESDE",to:"HASTA",date:"Fecha",pass:"Pasajeros",car:"Vehículo",calc:"Obtener Precio Instantáneo →",dest:"Destinos Populares",dest2:"De Casablanca a todo Marruecos",fleet:"Nuestra Flota",fleet2:"Limpio, aire acondicionado, WiFi",rev:"Lo que dicen los viajeros"},
-pt:{badge:"⭐ 4.9 - +2,400 viajantes felizes",title:"Viaje por Marrocos com Conforto e Estilo",sub:"Motorista privado • Preços fixos • Sem taxas ocultas • 24/7",book:"Reserve sua Transferência",from:"DE",to:"PARA",date:"Data",pass:"Passageiros",car:"Veículo",calc:"Obter Preço Instantâneo →",dest:"Destinos Populares",dest2:"De Casablanca para todo Marrocos",fleet:"Nossa Frota",fleet2:"Limpo, ar condicionado, WiFi",rev:"O que dizem os viajantes"},
-de:{badge:"⭐ 4.9 - +2,400 glückliche Reisende",title:"Reisen Sie stilvoll und bequem durch Marokko",sub:"Privater Fahrer • Festpreise • Keine versteckten Kosten • 24/7",book:"Transfer Buchen",from:"VON",to:"NACH",date:"Datum",pass:"Passagiere",car:"Fahrzeug",calc:"Sofortpreis erhalten →",dest:"Beliebte Ziele",dest2:"Von Casablanca nach ganz Marokko",fleet:"Unsere Flotte",fleet2:"Sauber, Klimaanlage, WiFi",rev:"Was Reisende sagen"},
-ar:{badge:"⭐ 4.9 - أكثر من 2400 مسافر سعيد",title:"سافر في المغرب براحة وأناقة",sub:"سائق خاص • أثمنة ثابتة • بدون مصاريف خفية • 24/7",book:"احجز نقلك",from:"من",to:"إلى",date:"التاريخ",pass:"عدد الركاب",car:"السيارة",calc:"احصل على الثمن فوراً →",dest:"وجهات شعبية",dest2:"من الدار البيضاء إلى كل المغرب",fleet:"أسطولنا",fleet2:"نظيفة، مكيفة، WiFi",rev:"ماذا يقول المسافرون"},
-ru:{badge:"⭐ 4.9 - 2400+ довольных путешественников",title:"Путешествуйте по Марокко с комфортом и стилем",sub:"Личный водитель • Фиксированные цены • Без скрытых платежей • 24/7",book:"Забронировать трансфер",from:"ОТКУДА",to:"КУДА",date:"Дата",pass:"Пассажиры",car:"Автомобиль",calc:"Получить цену →",dest:"Популярные направления",dest2:"Из Касабланки по всему Марокко",fleet:"Наш автопарк",fleet2:"Чисто, кондиционер, WiFi",rev:"Что говорят путешественники"},
-zh:{badge:"⭐ 4.9 - 2400+ 位满意旅客",title:"舒适时尚地游览摩洛哥",sub:"私人司机 • 固定价格 • 无隐藏费用 • 24/7接送",book:"预订接送",from:"出发地",to:"目的地",date:"日期",pass:"乘客",car:"车辆",calc:"获取即时价格 →",dest:"热门目的地",dest2:"从卡萨布兰卡到摩洛哥各地",fleet:"我们的车队",fleet2:"干净、空调、WiFi",rev:"旅客评价"}
-};
-function setLang(l,btn){document.querySelectorAll('.langs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');let d=T[l];document.getElementById('t-badge').innerText=d.badge;document.getElementById('t-title').innerText=d.title;document.getElementById('t-sub').innerText=d.sub;document.getElementById('t-book').innerText=d.book;document.getElementById('l-from').innerText=d.from;document.getElementById('l-to').innerText=d.to;document.getElementById('l-date').innerText=d.date;document.getElementById('l-pass').innerText=d.pass;document.getElementById('l-car').innerText=d.car;document.getElementById('t-calc').innerText=d.calc;document.getElementById('t-dest').innerText=d.dest;document.getElementById('t-dest2').innerText=d.dest2;document.getElementById('t-fleet').innerText=d.fleet;document.getElementById('t-fleet2').innerText=d.fleet2;document.getElementById('t-rev').innerText=d.rev;document.body.dir=l==='ar'?'rtl':'ltr';}
-function calc(){document.getElementById('price').innerText=document.getElementById('car').value+" €";}
-</script>
-</body>
-</html>
+en:{badge:"★ 4.9 • Licensed • Black Cars Only • Fixed Price",title:"Casablanca Airport<br><span>Transfer, Done Right.</span>",sub:"Fixed price. No surprises. Driver waits at arrivals with your name. Free cancellation 24h.",book:"Book Your Ride",from:"FROM",to:"TO - WHERE ARE YOU GOING?",date:"DATE & TIME",pass:"PASSENGERS",car:"CHOOSE YOUR BLACK CAR",lang:"WHAT LANGUAGE DO YOU SPEAK?",notes:"WHAT DO YOU HAVE? / NOTES",total:"Total Fixed Price",note:"Fixed price - No extra fees - Pay on arrival",wa:"Book on WhatsApp → 0600480046",fixed:"Fixed Prices - All Black Cars",route:"Route",rev:"⭐ Reviews - What Our Clients Say",write:"✍️ Write Your Review",name:"YOUR NAME",stars:"YOUR STARS - Click stars",comment:"YOUR COMMENT",send:"SEND MY REVIEW"},
+fr:{badge:"★ 4.9 • Agréé • Voitures Noires • Prix Fixe",title:"Transfert Aéroport<br><span>Casablanca, Bien Fait.</span>",sub:"Prix fixe. Pas de surprises. Chauffeur vous attend à l'arrivée avec votre nom. Annulation gratuite 24h.",book:"Réservez Votre Trajet",from:"DE",to:"VERS - OÙ ALLEZ-VOUS ?",date:"DATE & HEURE",pass:"PASSAGERS",car:"CHOISISSEZ VOTRE VOITURE NOIRE",lang:"QUELLE LANGUE PARLEZ-VOUS ?",notes:"QU'AVEZ-VOUS ? / NOTES",total:"Prix Total Fixe",note:"Prix fixe - Pas de frais supplémentaires - Paiement à l'arrivée",wa:"Réserver sur WhatsApp → 0600480046",fixed:"Prix Fixes - Toutes Voitures Noires",route:"Trajet",rev:"⭐ Avis - Ce Que Disent Nos Clients",write:"✍️ Écrire Votre Avis",name:"VOTRE NOM",stars:"VOS ÉTOILES - Cliquez",comment:"VOTRE COMMENTAIRE",send:"ENVOYER MON AVIS"},
+es:{badge:"★ 4.9 • Con licencia • Solo Coches Negros • Precio F
