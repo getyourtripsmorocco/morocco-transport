@@ -6,11 +6,12 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#000;color:#fff}
-header{background:#000;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+header{background:#000;padding:12px 15px;position:sticky;top:0;z-index:20}
+.topbar{display:flex;justify-content:space-between;align-items:center}
 .logo{display:flex;align-items:center;gap:8px} .c{width:32px;height:32px;background:#f5c518;border-radius:50%;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px}
 .logo b{font-size:13px;letter-spacing:1px} .logo small{display:block;font-size:9px;color:#999;letter-spacing:2px}
-.top{display:flex;gap:6px;align-items:center} .langs{display:flex;background:#1a1a1a;border-radius:20px;padding:3px} .langs button{background:transparent;color:#fff;border:none;padding:6px 8px;border-radius:15px;font-weight:bold;cursor:pointer;font-size:12px} .langs button.active{background:#f5c518;color:#000}
-.wa-top{background:#f5c518;color:#000;padding:8px 12px;border-radius:20px;font-weight:bold;font-size:12px;text-decoration:none}
+.wa-top{background:#f5c518;color:#000;padding:9px 13px;border-radius:20px;font-weight:bold;font-size:12px;text-decoration:none}
+.langs{display:flex;gap:6px;overflow:auto;padding:10px 0 2px} .langs button{flex-shrink:0;background:#1a1a1a;color:#fff;border:1px solid #333;padding:10px 14px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:13px} .langs button.active{background:#f5c518;color:#000;border-color:#f5c518}
 .wrap{padding:15px}
 .badge{background:#1a1a1a;display:inline-block;padding:6px 12px;border-radius:20px;font-size:12px;color:#ccc}
 h1{font-size:32px;line-height:1.15;margin:15px 0 8px} h1 span{color:#f5c518}
@@ -37,59 +38,19 @@ footer{color:#777;font-size:12px;padding:10px 0 30px}
 </style>
 </head>
 <body>
-<header><div class="logo"><div class="c">C</div><div><b>CASABLANCA</b><small>AIRPORT TRANSFER</small></div></div><div class="top"><div class="langs">
-<button onclick="setLang('en',this)" class="active">EN</button><button onclick="setLang('fr',this)">FR</button><button onclick="setLang('es',this)">ES</button><button onclick="setLang('ar',this)">AR</button><button onclick="setLang('de',this)">DE</button><button onclick="setLang('pt',this)">PT</button><button onclick="setLang('ru',this)">RU</button>
-</div><a class="wa-top" href="https://wa.me/212600480046">WhatsApp</a></div></header>
+<header>
+<div class="topbar"><div class="logo"><div class="c">C</div><div><b>CASABLANCA</b><small>AIRPORT TRANSFER</small></div></div><a class="wa-top" href="https://wa.me/212600480046">WhatsApp</a></div>
+<div class="langs">
+<button data-lang="en" class="active">EN</button><button data-lang="fr">FR</button><button data-lang="es">ES</button><button data-lang="ar">AR</button><button data-lang="de">DE</button><button data-lang="pt">PT</button><button data-lang="ru">RU</button><button data-lang="zh">ZH</button>
+</div>
+</header>
 <div class="wrap">
 <span class="badge" id="t-badge">★ 4.9 • Licensed • Black Cars Only • Fixed Price</span>
 <h1 id="t-title">Casablanca Airport<br><span>Transfer, Done Right.</span></h1>
 <p class="sub" id="t-sub">Fixed price. No surprises. Driver waits at arrivals with your name. Free cancellation 24h.</p>
-<div class="cards"><div><b id="c1">Black Cars</b><small>Vito / Classe E / Ford / Skoda</small></div><div><b>24/7</b><small id="c2">Mohammed V Airport</small></div><div><b id="c3">Fixed</b><small>€ / $ / DH</small></div></div>
+<div class="cards"><div><b>Black Cars</b><small>Vito / Classe E / Ford / Skoda</small></div><div><b>24/7</b><small>Mohammed V Airport</small></div><div><b>Fixed</b><small>€ / $ / DH</small></div></div>
 <img class="hero-img" src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1200">
 <p class="cap">✈️ Mohammed V Airport - Casablanca (CMN)</p>
 <div class="box"><div class="box-top"><h2 id="t-book">Book Your Ride</h2><select class="cur" onchange="setCurr(this.value)"><option value="€">€ EUR</option><option value="$">$ USD</option><option value="DH">DH MAD</option></select></div>
 <label id="l-from">FROM</label><input value="Casablanca City">
-<label id="l-to">TO - WHERE ARE YOU GOING?</label><select id="route" onchange="updatePrice()"><option value="55|55|70">Mohammed V Airport</option><option value="170|190|240">Marrakech</option><option value="110|130|160">Rabat</option><option value="280|300|380">Fes</option><option value="400|428|500">Tangier</option><option value="120|140|180">El Jadida</option></select>
-<div class="row"><div><label id="l-date">DATE & TIME</label><input type="datetime-local"></div><div><label id="l-pass">PASSENGERS</label><input placeholder="Ex: 4"></div></div>
-<label id="l-car">CHOOSE YOUR BLACK CAR</label>
-<div class="cars">
-<div class="car active" id="car0" onclick="selCar(0,this)">🚐<b>Vito</b><small>Black • Van • 7 pax</small></div>
-<div class="car" id="car1" onclick="selCar(1,this)">🚗<b>Ford / Skoda</b><small>Black • Sedan</small></div>
-<div class="car" id="car2" onclick="selCar(2,this)">✨<b>Classe E</b><small>Black • Luxury</small></div>
-</div>
-<label id="l-lang">WHAT LANGUAGE DO YOU SPEAK?</label><select><option>English</option><option>French</option><option>Spanish</option><option>Arabic</option><option>German</option><option>Portuguese</option><option>Russian</option><option>Chinese</option></select>
-<label id="l-notes">WHAT DO YOU HAVE? / NOTES</label><textarea placeholder="Ex: 2 big bags, baby seat, flight AT123, 1 child..."></textarea>
-<div class="total"><span id="l-total">Total Fixed Price</span><b id="price">€55</b></div>
-<p class="note" id="t-note">Fixed price - No extra fees - Pay on arrival</p>
-<button class="btn-green" onclick="bookWA()" id="t-wa">Book on WhatsApp → 0600480046</button>
-</div>
-<h2 class="sec" id="t-fixed">Fixed Prices - All Black Cars</h2>
-<table><tr><th id="th-route">Route</th><th>Ford / Skoda</th><th>Vito</th><th>Classe E</th></tr>
-<tr><td>Casa → Airport</td><td>50 €</td><td>55 €</td><td>70 €</td></tr>
-<tr><td>Casa → Marrakech</td><td>170 €</td><td>190 €</td><td>240 €</td></tr>
-<tr><td>Casa → Rabat</td><td>110 €</td><td>130 €</td><td>160 €</td></tr>
-<tr><td>Casa → Fes</td><td>280 €</td><td>300 €</td><td>380 €</td></tr>
-<tr><td>Casa → Tangier</td><td>400 €</td><td>428 €</td><td>500 €</td></tr>
-<tr><td>Casa → El Jadida</td><td>120 €</td><td>140 €</td><td>180 €</td></tr></table>
-<h2 class="sec" id="t-rev">⭐ Reviews - What Our Clients Say</h2>
-<div class="rev"><b>Sarah - France</b><div class="stars">★★★★★</div><p>Perfect driver, clean black Vito, on time at airport.</p></div>
-<div class="rev"><b>James - England</b><div class="stars">★★★★★</div><p>Fixed price, no stress. Casablanca to Marrakech very comfortable.</p></div>
-<div class="rev"><b>Ahmed - Dubai</b><div class="stars">★★★★★</div><p>Best transfer in Morocco. WhatsApp reply in 5 minutes.</p></div>
-<div class="box"><h2 id="t-write">✍️ Write Your Review</h2>
-<label id="l-name">YOUR NAME</label><input id="rname" placeholder="Your name">
-<label id="l-stars">YOUR STARS - Click stars</label><div class="stars-big" id="stars">★★★★★</div>
-<label id="l-comment">YOUR COMMENT</label><textarea id="rcomment" placeholder="How was your trip?"></textarea>
-<button class="btn-green" style="margin-top:15px" onclick="sendReview()" id="t-send">SEND MY REVIEW</button></div>
-<footer>© 2026 Casablanca Airport Transfer<br>📞 0600480046 • Casablanca, Morocco</footer>
-</div>
-<script>
-let cur='€', carIdx=1, rates={'€':1,'$':1.08,'DH':10.8};
-function selCar(i,el){carIdx=i;document.querySelectorAll('.car').forEach(c=>c.classList.remove('active'));el.classList.add('active');updatePrice();}
-function setCurr(v){cur=v;updatePrice();}
-function updatePrice(){let vals=document.getElementById('route').value.split('|');let p=Math.round(vals[carIdx]*rates[cur]);document.getElementById('price').innerText=(cur==='DH'?p+' DH':cur+p);}
-function bookWA(){let r=document.getElementById('route');let txt=r.options[r.selectedIndex].text;window.open('https://wa.me/212600480046?text='+encodeURIComponent('Hello, I want to book: Casablanca to '+txt+' - Price: '+document.getElementById('price').innerText),'_blank');}
-function sendReview(){alert('Thank you! Your review was sent.');}
-const T={
-en:{badge:"★ 4.9 • Licensed • Black Cars Only • Fixed Price",title:"Casablanca Airport<br><span>Transfer, Done Right.</span>",sub:"Fixed price. No surprises. Driver waits at arrivals with your name. Free cancellation 24h.",book:"Book Your Ride",from:"FROM",to:"TO - WHERE ARE YOU GOING?",date:"DATE & TIME",pass:"PASSENGERS",car:"CHOOSE YOUR BLACK CAR",lang:"WHAT LANGUAGE DO YOU SPEAK?",notes:"WHAT DO YOU HAVE? / NOTES",total:"Total Fixed Price",note:"Fixed price - No extra fees - Pay on arrival",wa:"Book on WhatsApp → 0600480046",fixed:"Fixed Prices - All Black Cars",route:"Route",rev:"⭐ Reviews - What Our Clients Say",write:"✍️ Write Your Review",name:"YOUR NAME",stars:"YOUR STARS - Click stars",comment:"YOUR COMMENT",send:"SEND MY REVIEW"},
-fr:{badge:"★ 4.9 • Agréé • Voitures Noires • Prix Fixe",title:"Transfert Aéroport<br><span>Casablanca, Bien Fait.</span>",sub:"Prix fixe. Pas de surprises. Chauffeur vous attend à l'arrivée avec votre nom. Annulation gratuite 24h.",book:"Réservez Votre Trajet",from:"DE",to:"VERS - OÙ ALLEZ-VOUS ?",date:"DATE & HEURE",pass:"PASSAGERS",car:"CHOISISSEZ VOTRE VOITURE NOIRE",lang:"QUELLE LANGUE PARLEZ-VOUS ?",notes:"QU'AVEZ-VOUS ? / NOTES",total:"Prix Total Fixe",note:"Prix fixe - Pas de frais supplémentaires - Paiement à l'arrivée",wa:"Réserver sur WhatsApp → 0600480046",fixed:"Prix Fixes - Toutes Voitures Noires",route:"Trajet",rev:"⭐ Avis - Ce Que Disent Nos Clients",write:"✍️ Écrire Votre Avis",name:"VOTRE NOM",stars:"VOS ÉTOILES - Cliquez",comment:"VOTRE COMMENTAIRE",send:"ENVOYER MON AVIS"},
-es:{badge:"★ 4.9 • Con licencia • Solo Coches Negros • Precio F
+<label id="l-to">TO - WHERE ARE YOU GOING?</label><select id="route" onchange="updatePrice()"><option value="55|55|70">Mohammed V Airport</option><option value="170|190|240">Marrakech</option><option value="110|130|160">Rabat</option><option value="280|300|380">Fes</option><option value="400|428|500">Tangier</option><option value="120|140|180">El
